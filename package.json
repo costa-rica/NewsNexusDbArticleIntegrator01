@@ -1,0 +1,31 @@
+{
+  "name": "newsnexusdbarticleintegrator01",
+  "version": "1.0.0",
+  "description": "The goal of this micro service is transfer articles from a smaller sqlite database whose name is stored in the .env variable NAME_DB_SMALL to the main news nexus sqlite database whose name is stored in the .env variable NAME_DB_NEWS_NEXUS_MAIN. These are both SQLite databases and use the exact same schame from the NewsNexusDb09 package. The documentation for the NewsNexusDb09 package is found in the docs/DATABASE_OVERVIEW.md file.",
+  "main": "dist/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "npm run build && npm run start",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "newsnexusdb09": "file:../NewsNexusDb09",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}

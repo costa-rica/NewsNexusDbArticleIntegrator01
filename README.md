@@ -21,6 +21,12 @@ to the related tables in the NAME_DB_NEWS_NEXUS_MAIN but with the new Article.id
 
 When articles are transferred from the NAME_DB_SMALL to the NAME_DB_NEWS_NEXUS_MAIN, we need to ensure that there are no duplicate articles. Duplicates will be identified by the Article.url column. If a duplicate is found, the article will not be transferred and neither will the rows in the related tables corresponding to this articleId.
 
+### Article State Selection Excel File
+
+We want to be able to transfer articles based on certain criteria. We will a .env variable called PATH_AND_NAME_TO_ARTICLE_STATE_EXCEL that points to an excel file that will contains a sheet called "state_count_request". This sheet will have columsn for id, name, and count. The id and name columns match the State table in the database. Excetpt for the last row which has no id and name is "Sum of articles requested".
+
+The count column is the requested number of articles to transfer for that state. If the count is 0, then no articles will be transferred for that state. If the count cannot be fulfilled the service will just add more articles from any state that has been approved to meet the "Sum of articles requested". If there are not enough articles only transfer those that are available.
+
 ## env
 
 ```
@@ -28,4 +34,5 @@ NAME_APP=NewsNexusDbArticleIntegrator01
 NAME_DB_SMALL=newsnexus09_llmAnalyzer.db
 NAME_DB_NEWS_NEXUS_MAIN=newsnexus09.db
 PATH_DATABASE=/Users/nick/Documents/_databases/NewsNexus09/
+PATH_AND_NAME_TO_ARTICLE_STATE_EXCEL=/Users/nick/Documents/_project_resources/NewsNexus09/article_integrator/state_count.xlsx
 ```
